@@ -7,13 +7,20 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<link rel="icon" href="images/cookiemonster.png">
+		<style>
+			/* Banner slideshow: the photos sit on top of each other and fade in turn */
+			/* Keep the banner the same shape as the photos (2000 x 620), so it scales smoothly when the window is resized instead of re-cropping */
+			.image.main.banner-rotator { overflow: hidden; height: auto; aspect-ratio: 2000 / 620; }
+			.banner-rotator img { opacity: 0; transition: opacity 1.5s ease-in-out; }
+			.banner-rotator img.is-active { opacity: 1; }
+		</style>
 	</head>
 	<body class="is-preload">
 
 		<!-- Header -->
 			<section id="header">
 				<header>
-					<span class="image avatar"><img src="images/moi6.JPG" alt="" /></span>
+					<span class="image avatar"><img src="images/avatar-canyon.jpg" alt="Asya Dente" /></span>
 					<h1 id="logo"><a href="#">Asya Dente</a></h1>
 					<p>
 					Graduate (MA)<br />
@@ -47,8 +54,10 @@
 
 						<!-- One -->
 							<section id="one">
-								<div class="image main" data-position="center">
-									<img src="images/sunset4.JPG" alt="" />
+								<div class="image main banner-rotator" data-position="center">
+									<img src="images/sunset4.JPG" alt="" class="is-active" />
+									<img data-src="images/banner-canyons.jpg" alt="" />
+									<img data-src="images/banner-magic-mountains.jpg" alt="" />
 								</div>
 								<div class="container">
 									<header class="major">
@@ -329,6 +338,26 @@
 			<script src="assets/js/breakpoints.min.js"></script>
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
+			<script>
+				// Banner slideshow: change the top photo every 8 seconds.
+				// The extra photos only load once the rest of the page is ready.
+				window.addEventListener('load', function () {
+					var photos = document.querySelectorAll('.banner-rotator img');
+					if (photos.length < 2) return;
+					if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+					photos.forEach(function (img) {
+						if (img.dataset.src) img.src = img.dataset.src;
+					});
+					var current = 0;
+					setInterval(function () {
+						var next = (current + 1) % photos.length;
+						if (!photos[next].complete) return; // wait until it has loaded
+						photos[current].classList.remove('is-active');
+						photos[next].classList.add('is-active');
+						current = next;
+					}, 8000);
+				});
+			</script>
 	</body>
 </html>
 

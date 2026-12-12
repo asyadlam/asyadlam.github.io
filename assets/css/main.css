@@ -1785,7 +1785,7 @@ input, select, textarea {
 	}
 
 		header.major h2 + p {
-			color: #9c594b; /* THIS ONE FOR THE SMALLER BIG TITLE */
+			color: #A65E4C; /* THIS ONE FOR THE SMALLER BIG TITLE */
 			font-size: 1.75em;
 			font-weight: 700;
 			margin-top: -0.75em;
@@ -2403,7 +2403,7 @@ input, select, textarea {
 			ul.feature-icons li:before {
 				background: #352e35; /* THIS ONE FOR OUTSIDE ICONS FOR MY SKILLS SECTION */
 				border-radius: 100%;
-				color: #9c594b; /* THIS ONE FOR INSIDE ICONS FOR MY SKILLS SECTION */
+				color: #A65E4C; /* THIS ONE FOR INSIDE ICONS FOR MY SKILLS SECTION */
 				display: block;
 				height: 2.5em;
 				left: 0;
@@ -2445,7 +2445,7 @@ ul.feature-icons2 {
 		}
 
 		ul.feature-icons2 li:before {
-			color: #9c594b; /* THIS ONE FOR CONTACT ME ICONS */
+			color: #A65E4C; /* THIS ONE FOR CONTACT ME ICONS */
 			display: block;
 			height: 2.5em;
 			left: 0;
@@ -2491,7 +2491,7 @@ ul.feature-icons2 {
 		-webkit-transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
 		-ms-transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
 		transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
-		background-color: #9c594b; /* THIS ONE FOR ALL THE BUTTONS BACKGROUND */
+		background-color: #A65E4C; /* THIS ONE FOR ALL THE BUTTONS BACKGROUND */
 		border-radius: 5px;
 		border: 0;
 		color: #352e35 !important; /* THIS ONE FOR ALL THE WRITING OF BUTTONS */
@@ -2511,7 +2511,7 @@ ul.feature-icons2 {
 		input[type="button"]:hover,
 		.button:hover {
 			background-color: #352e35; /* THIS ONE FOR ALL THE BACKGROUND OF BUTTONS AFTER HOVER */
-			color: #9c594b !important; /* THIS ONE FOR ALL THE WRITING OF BUTTONS AFTER HOVER */
+			color: #A65E4C !important; /* THIS ONE FOR ALL THE WRITING OF BUTTONS AFTER HOVER */
 		}
 
 		input[type="submit"]:active,
@@ -2626,7 +2626,7 @@ ul.feature-icons2 {
 /* Features */
 
 	.features article {
-		border-top: solid 3px #9c594b; /* THIS ONE FOR LINES BETWEEN SECTIONS */
+		border-top: solid 3px #A65E4C; /* THIS ONE FOR LINES BETWEEN SECTIONS */
 		margin-bottom: 2.25em;
 		padding-top: 2.25em;
 	}
@@ -2686,8 +2686,8 @@ ul.feature-icons2 {
 		-webkit-justify-content: space-between;
 		-ms-justify-content: space-between;
 		justify-content: space-between;
-		background: #a7a0a0; /* THIS ONE FOR BACKGROUND OF COLUMN WITH ME */
-		color: #726c6c;
+		background: #CBB1A8; /* THIS ONE FOR BACKGROUND OF COLUMN WITH ME */
+		color: #7E5F57;
 		height: 100%;
 		overflow-y: auto;
 		position: fixed;
@@ -2714,15 +2714,15 @@ ul.feature-icons2 {
 			}
 
 		#header header p {
-			color: #726c6c;
+			color: #7E5F57;
 		}
 
 		#header a {
-			color: #726c6c;
+			color: #7E5F57;
 		}
 
 			#header a:hover {
-				color: #9c594b !important; /* THIS ONE FOR COLUMN HOVER TEXT & ICONS */
+				color: #A65E4C !important; /* THIS ONE FOR COLUMN HOVER TEXT & ICONS */
 			}
 
 		#header > header {
@@ -2783,7 +2783,7 @@ ul.feature-icons2 {
 			}
 
 				#header > nav ul li {
-					border-top: solid 2px #a7a0a0; /* THIS ONE FOR THE SECTION BARS IN COLUMN */
+					border-top: solid 2px #CBB1A8; /* THIS ONE FOR THE SECTION BARS IN COLUMN */
 					display: block;
 					padding: 0;
 				}
@@ -2801,7 +2801,7 @@ ul.feature-icons2 {
 					}
 
 						#header > nav ul li a.active {
-							background:  #a7a0a0;
+							background:  #BEA299;
 							color: #874e43 !important;
 						}
 
@@ -2812,14 +2812,14 @@ ul.feature-icons2 {
 /* Wrapper */
 
 	#wrapper {
-		background: rgb(216, 211, 211); /* THIS ONE FOR THE GENERAL BACKGROUND */
+		background: #F1E6DE; /* THIS ONE FOR THE GENERAL BACKGROUND */
 		padding-right: 23em;
 	}
 
 /* Main */
 
 	#main > section {
-		border-top: solid 6px rgb(216, 211, 211); /* THIS ONE FOR THE GENERAL SECTION SEPARATION */
+		border-top: solid 6px #F1E6DE; /* THIS ONE FOR THE GENERAL SECTION SEPARATION */
 	}
 
 		#main > section > .container {
@@ -2835,7 +2835,7 @@ ul.feature-icons2 {
 	#footer {
 		background: #352e35; /* THIS ONE FOR THE FOOTER BACKGROUND */
 		border-top: 0;
-		color: #9c594b;
+		color: #A65E4C;
 		overflow: hidden;
 		padding: 1.6em 0 0em 0;
 	}
@@ -3030,7 +3030,7 @@ ul.feature-icons2 {
 			}
 
 				#titleBar .title {
-					color: #9c594b;
+					color: #A65E4C;
 					display: block;
 					font-weight: 700;
 					height: 44px;
