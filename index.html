@@ -13,6 +13,27 @@
 			.image.main.banner-rotator { overflow: hidden; height: auto; aspect-ratio: 2000 / 620; }
 			.banner-rotator img { opacity: 0; transition: opacity 1.5s ease-in-out; }
 			.banner-rotator img.is-active { opacity: 1; }
+			/* My Skills: four groups in a grid, each skill as a small tag */
+			.skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25em; margin-top: 1.5em; }
+			@media screen and (max-width: 736px) { .skills-grid { grid-template-columns: 1fr; } }
+			.skill-group { background: #E9D8CE; border-radius: 8px; padding: 1.25em 1.5em 1.4em 1.5em; }
+			.skill-group h4 { margin: 0 0 0.9em 0; display: flex; align-items: center; gap: 0.6em; }
+			.skill-group h4 .icon:before { color: #A65E4C; }
+			.skill-tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5em; }
+			.skill-tags li { margin: 0; padding: 0.15em 0.85em; border-radius: 999px; background: #F6EEE8; border: 1px solid #D5BBAF; font-size: 0.9em; line-height: 1.8; }
+			/* "See more" toggle under each project: a soft pill on a thin divider, details open in a soft panel */
+			details.see-more { margin: 1.25em 0 0 0; }
+			details.see-more summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 1em; margin-bottom: 1em; }
+			details.see-more summary::-webkit-details-marker { display: none; }
+			details.see-more summary:before, details.see-more summary:after { content: ""; flex: 1; height: 1px; background: #D5BBAF; }
+			details.see-more summary span { display: inline-flex; align-items: center; gap: 0.5em; padding: 0.3em 1.2em; border-radius: 999px; background: #F6EEE8; border: 1px solid #D5BBAF; color: #7E5F57; font-size: 0.85em; letter-spacing: 0.04em; transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
+			details.see-more summary:hover span { background: #E9D8CE; border-color: #C9A99B; color: #5E433D; }
+			details.see-more summary span:after { content: ""; width: 0.45em; height: 0.45em; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-0.15em) rotate(45deg); }
+			details.see-more summary .less:after { transform: translateY(0.1em) rotate(-135deg); }
+			details.see-more summary .less, details.see-more[open] summary .more { display: none; }
+			details.see-more[open] summary .less { display: inline-flex; }
+			details.see-more > p { background: #E9D8CE; border-radius: 8px; padding: 1.25em 1.5em; animation: seeMoreIn 0.35s ease; }
+			@keyframes seeMoreIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 		</style>
 	</head>
 	<body class="is-preload">
@@ -90,12 +111,46 @@
 									<h3>My Skills</h3>
 									<p>I have some experience in full stack. Some of the following projects will show its practice.
 									   I have also studied a bit of assembly language. It was very useful as it made me feel closer to the machine when coding.</p>
-									<ul class="feature-icons">
-										<li class="icon solid fa-wrench">Python, Java, C</li>
-										<li class="icon solid fa-mask">HTML, ReactJS, Javascript, CSS</li>
-										<li class="icon solid fa-database">SQL</li>
-										<li class="icon solid fa-code">Assembly Language</li>
-									</ul>
+									<div class="skills-grid">
+										<div class="skill-group">
+											<h4><span class="icon solid fa-code"></span>Programming</h4>
+											<ul class="skill-tags">
+												<li>Python</li>
+												<li>Java</li>
+												<li>C</li>
+												<li>Solidity</li>
+												<li>SQL</li>
+												<li>Assembly</li>
+											</ul>
+										</div>
+										<div class="skill-group">
+											<h4><span class="icon solid fa-laptop-code"></span>Web</h4>
+											<ul class="skill-tags">
+												<li>HTML/CSS</li>
+												<li>JavaScript</li>
+												<li>ReactJS</li>
+											</ul>
+										</div>
+										<div class="skill-group">
+											<h4><span class="icon solid fa-tools"></span>Tools</h4>
+											<ul class="skill-tags">
+												<li>Git</li>
+												<li>VS Code</li>
+												<li>Foundry</li>
+												<li>Jupyter Notebook</li>
+												<li>MS Office</li>
+											</ul>
+										</div>
+										<div class="skill-group">
+											<h4><span class="icon solid fa-language"></span>Languages</h4>
+											<ul class="skill-tags">
+												<li>French</li>
+												<li>English</li>
+												<li>Spanish</li>
+												<li>Italian</li>
+											</ul>
+										</div>
+									</div>
 								</div>
 							</section>
 							
@@ -138,9 +193,10 @@
 													and a wallet whose withdrawals can be cancelled with the post-quantum key.
 												</p>
 											</div>
-											<p>
-												<br />
-												<b>Key Contributions:</b>
+											<details class="see-more">
+												<summary><span class="more">See more</span><span class="less">See less</span></summary>
+												<p>
+													<b>Key Contributions:</b>
 												<br />
 												I wrote the on-chain Lamport signature verifier in Solidity, the piece all the post-quantum wallets rely on, and tested it with Foundry.
 												I added public-key commitments so a wallet only has to store one hash instead of the whole key, and lowered the verifier's gas cost by reading the signature straight from calldata.
@@ -156,7 +212,8 @@
 												<br />
 												Thinking like an attacker. Once a key is compromised, moving the funds becomes a race, so I had to simulate the attacker's transaction getting in before the owner's and check what each wallet really protects.
 												Working as a team on one codebase also meant agreeing on a single message format before anyone could sign or verify anything.
-											</p>
+												</p>
+											</details>
 										</article>
 										<article id="project-thrive">
 											<h3>Thrive Journaling App</h3>
@@ -176,9 +233,10 @@
 													Everything stays on the device: there are no accounts and no server storing anyone's data.
 												</p>
 											</div>
-											<p>
-												<br />
-												<b>Tech Stack:</b>
+											<details class="see-more">
+												<summary><span class="more">See more</span><span class="less">See less</span></summary>
+												<p>
+													<b>Tech Stack:</b>
 												<br />
 												Vite, React, TypeScript, IndexedDB, installable web app (PWA), Vercel serverless functions, Whisper and an open chat model through Groq
 												<br />
@@ -190,7 +248,8 @@
 												<br />
 												Keeping it truly private while still having an AI companion. I had to design exactly what leaves the device (only the page I approve, or a short audio clip for dictation, never stored),
 												make the server functions log nothing, and build backups that can be merged without overwriting existing data.
-											</p>
+												</p>
+											</details>
 										</article>
 										<article id="project-desktop-hippo">
 											<h3>Desktop Hippo</h3>
@@ -207,9 +266,10 @@
 													and sometimes steals my mouse cursor for a few seconds.
 												</p>
 											</div>
-											<p>
-												<br />
-												<b>Tech Stack:</b>
+											<details class="see-more">
+												<summary><span class="more">See more</span><span class="less">See less</span></summary>
+												<p>
+													<b>Tech Stack:</b>
 												<br />
 												Swift, AppKit, Core Graphics and ApplicationServices, with no third party libraries
 												<br />
@@ -224,7 +284,8 @@
 												I also had to get animation frames of different sizes to look like the same hippo, and fix/manage code signing so the app could be built and opened without Xcode.
 												<br />
 												<b>Note:</b> The hippo is actually much smaller ;D
-											</p>
+												</p>
+											</details>
 										</article>
 										<article id="project-quantum-dlp">
 											<h3>Quantum algorithms for discrete logarithms with applications to Diffie Hellman and ElGamal</h3>
@@ -254,9 +315,10 @@
 													interleaving as well as handling all the rejected requests versus the accepted ones.
 												</p>
 											</div>
-											<p>
-												<br />
-												<b>Tech Stack:</b>
+											<details class="see-more">
+												<summary><span class="more">See more</span><span class="less">See less</span></summary>
+												<p>
+													<b>Tech Stack:</b>
 												<br />
 												C
 												<br />
@@ -267,7 +329,8 @@
 												<br />
 												Many... The most recurrent ones were issues with my server port, which sometimes would just not terminate and loop indefinitely. It happened quite a few times where I realized I had to literally use killall -v "name of file" in order to get rid of it.
 												Also had to deal with a lot of segmentation faults and had to figure out how to fix them.
-											</p>
+												</p>
+											</details>
 										</article>
 										<article id="project-facebook-clone">
 											<h3>Facebook Clone</h3>
@@ -280,9 +343,10 @@
 													I had no experience prior to this project regarding React JS.
 												</p>
 											</div>
-											<p>
-												<br />
-												<b>Tech Stack:</b>
+											<details class="see-more">
+												<summary><span class="more">See more</span><span class="less">See less</span></summary>
+												<p>
+													<b>Tech Stack:</b>
 												<br />
 												React JS, Javascript, CSS (Following a tutorial)
 												<br />
@@ -295,7 +359,8 @@
 												I definitely encountered many challenges; many because of the different updates, as well as when using Firebase, 
 												and towards the end when my code just decided not to work anymore. 
 												But the updates were crucial as it was hard figuring out what had to be changed accordingly.
-											</p>
+												</p>
+											</details>
 										</article>
 										<article id="project-resume-website">
 											<h3>Resume Website</h3>
@@ -307,9 +372,10 @@
 													This experience has helped me develop my skills in Front-End.
 												</p>
 											</div>
-											<p>
-												<br />
-												<b>Tech Stack:</b>
+											<details class="see-more">
+												<summary><span class="more">See more</span><span class="less">See less</span></summary>
+												<p>
+													<b>Tech Stack:</b>
 												<br />
 												HTML5, CSS, Javascript (Self-taught)
 												<br />
@@ -321,7 +387,8 @@
 												<br />
 												I had a bit of trouble figuring out how to import videos onto the website as github requires payment to do so (large files).
 												Instead I used YouTube to screenrecord my projects and directly use the embedded link to the video onto my website.
-											</p>
+												</p>
+											</details>
 										</article>
 										<article id="project-quantum-cybersecurity">
 											<h3>Cyber Security and Quantum Computers</h3>
