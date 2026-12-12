@@ -76,9 +76,9 @@
 						<!-- One -->
 							<section id="one">
 								<div class="image main banner-rotator" data-position="center">
-									<img src="images/sunset4.JPG" alt="" class="is-active" />
-									<img data-src="images/banner-canyons.jpg" alt="" />
-									<img data-src="images/banner-magic-mountains.jpg" alt="" />
+									<img src="images/banner-magic-mountains.jpg" alt="" class="is-active" data-seconds="14" />
+									<img data-src="images/sunset4.JPG" alt="" data-seconds="8" />
+									<img data-src="images/banner-canyons.jpg" alt="" data-seconds="8" />
 								</div>
 								<div class="container">
 									<header class="major">
@@ -170,9 +170,9 @@
 										<li><a class="scrolly" href="#project-thrive">Thrive Journaling App (2026)</a></li>
 										<li><a class="scrolly" href="#project-desktop-hippo">Desktop Hippo (2026)</a></li>
 										<li><a class="scrolly" href="#project-quantum-dlp">Research Presentation BU (2025)</a></li>
-										<li><a class="scrolly" href="#project-image-server">Image Processing Server</a></li>
-										<li><a class="scrolly" href="#project-facebook-clone">Facebook Clone</a></li>
-										<li><a class="scrolly" href="#project-resume-website">Resume Website</a></li>
+										<li><a class="scrolly" href="#project-image-server">Image Processing Server (2024)</a></li>
+										<li><a class="scrolly" href="#project-facebook-clone">Facebook Clone (2022)</a></li>
+										<li><a class="scrolly" href="#project-resume-website">Resume Website (2022 - Present)</a></li>
 										<li><a class="scrolly" href="#project-quantum-cybersecurity">Research Presentation High School (2021)</a></li>
 									</ul>
 									<div class="features">
@@ -445,8 +445,8 @@
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
 			<script>
-				// Banner slideshow: change the top photo every 8 seconds.
-				// The extra photos only load once the rest of the page is ready.
+				// Banner slideshow: each photo stays for its own number of seconds (data-seconds), then fades to the next.
+				// The other photos only load once the rest of the page is ready.
 				window.addEventListener('load', function () {
 					var photos = document.querySelectorAll('.banner-rotator img');
 					if (photos.length < 2) return;
@@ -455,13 +455,16 @@
 						if (img.dataset.src) img.src = img.dataset.src;
 					});
 					var current = 0;
-					setInterval(function () {
-						var next = (current + 1) % photos.length;
-						if (!photos[next].complete) return; // wait until it has loaded
+					function seconds(img) { return (parseFloat(img.dataset.seconds) || 8) * 1000; }
+					function next() {
+						var n = (current + 1) % photos.length;
+						if (!photos[n].complete) { setTimeout(next, 1000); return; } // wait until it has loaded
 						photos[current].classList.remove('is-active');
-						photos[next].classList.add('is-active');
-						current = next;
-					}, 8000);
+						photos[n].classList.add('is-active');
+						current = n;
+						setTimeout(next, seconds(photos[current]));
+					}
+					setTimeout(next, seconds(photos[0]));
 				});
 			</script>
 	</body>
