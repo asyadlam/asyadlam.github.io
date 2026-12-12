@@ -111,50 +111,54 @@
 										<li>Calculator</li>
 										<li>Simple Chrome Extension</li> 
 										<li>XSS and SQLi Homeworks from CS 357</li> -->
-										<li>Desktop Hippo (2026)</li>
-										<li>Thrive Journaling App (2026)</li>
-										<li>Research Presentation BU (2025)</li>
-										<li>Image Processing Server</li>
-										<li>Facebook Clone</li>
-										<li>Resume Website</li>
-										<li>Research Presentation High School (2021)</li>
+										<li><a class="scrolly" href="#project-pq-wallets">Hybrid Post-Quantum Ethereum Wallets (2026)</a></li>
+										<li><a class="scrolly" href="#project-thrive">Thrive Journaling App (2026)</a></li>
+										<li><a class="scrolly" href="#project-desktop-hippo">Desktop Hippo (2026)</a></li>
+										<li><a class="scrolly" href="#project-quantum-dlp">Research Presentation BU (2025)</a></li>
+										<li><a class="scrolly" href="#project-image-server">Image Processing Server</a></li>
+										<li><a class="scrolly" href="#project-facebook-clone">Facebook Clone</a></li>
+										<li><a class="scrolly" href="#project-resume-website">Resume Website</a></li>
+										<li><a class="scrolly" href="#project-quantum-cybersecurity">Research Presentation High School (2021)</a></li>
 									</ul>
 									<div class="features">
-										<article>
-											<h3>Desktop Hippo</h3>
-											<h5>November 2026</h5>
+										<article id="project-pq-wallets">
+											<h3>Hybrid Ethereum Wallets for Post-Quantum Security</h3>
+											<h5>November 2026 - December 2026</h5>
 											<div class="image" style="text-align: center;">
-												<video src="images/desktop-hippo-preview.mp4" poster="images/desktop-hippo-poster.jpg" preload="none" loop muted playsinline controls style="width: 100%; max-width: 690px; max-height: 390px; object-fit: contain; display: block; margin: 0 auto 1em auto;" aria-label="Animated preview of Desktop Hippo"></video>
+												<a href="https://github.com/Rynhalt/pq-hybrid-wallets" target="_blank" style="display: block; border-bottom: 0; margin-bottom: 1.5em;"><img src="images/pq-wallets.png" alt="Illustration of a wallet protected by a shield, with a blockchain and a qubit" style="width: 100%; border-radius: 5px;" /></a>
+												<ul class="actions" style="justify-content: center; margin-bottom: 0;">
+													<li><a href="https://github.com/Rynhalt/pq-hybrid-wallets" target="_blank" class="button">See the Code</a></li>
+												</ul>
 											</div>
 											<div class="inner">
-												<h4>Project</h4>
-												<p>Desktop Hippo is a tiny pet that lives on my Mac's desktop. This was inspired by Desktop Goose which I found adorable. I liked the idea of having a little companion around.
-													He wanders around the screen leaving little footprints, takes naps, does zoomies,
-													and reacts with hearts when I tap him. Every so often he walks off the edge of the screen and drags back a little window with a sweet note or a little meme,
-													which stays on my desktop until I close it (then he comes over and eats it). With Mischief mode on, he also snacks on cookies and leaves crumbs,
-													and sometimes steals my mouse cursor for a few seconds.
+												<h4>Project (CS559 Blockchains, team of 3)</h4>
+												<p>What would happen to an Ethereum wallet if quantum computers could break the signatures that protect it today?
+													With HsiangEn Liu and Marcus Izumi, I built and compared four smart contract wallets under a simulated "Q-day", the day ECDSA keys can no longer be trusted:
+													a normal ECDSA-only wallet, a hybrid wallet that also needs a post-quantum (Lamport) signature, a wallet with a post-quantum recovery key,
+													and a wallet whose withdrawals can be cancelled with the post-quantum key.
 												</p>
 											</div>
 											<p>
 												<br />
+												<b>Key Contributions:</b>
+												<br />
+												I wrote the on-chain Lamport signature verifier in Solidity, the piece all the post-quantum wallets rely on, and tested it with Foundry.
+												I added public-key commitments so a wallet only has to store one hash instead of the whole key, and lowered the verifier's gas cost by reading the signature straight from calldata.
+												I also wrote the migration scenarios: moving funds from a regular Ethereum account into a hybrid wallet before Q-day, and after it, both when the attacker gets there first and when the owner does.
+												<br />
+												<br />
 												<b>Tech Stack:</b>
 												<br />
-												Swift, AppKit, Core Graphics and ApplicationServices, with no third party libraries
-												<br />
-												I designed Desktop Hippo and directed its build milestone by milestone with Claude as my AI coding agent: I gave Claude each spec and its rules,
-												prepared and cleaned up the animation frames using ChatGPT, and tested every step on my Mac before moving on to make sure any weird bugs could be fixed easily.
+												Solidity, Foundry, Python, Anvil (local Ethereum chain)
 												<br />
 												<br />
 												<b>Challenges Encountered:</b>
 												<br />
-												Making a see-through window that only catches clicks on the hippo himself, so the rest of the screen still works normally.
-												Stealing the mouse safely: he never starts while I'm typing, holding the mouse button, or in a fullscreen app, and quitting always gives the cursor back right away.
-												I also had to get animation frames of different sizes to look like the same hippo, and fix/manage code signing so the app could be built and opened without Xcode.
-												<br />
-												<b>Note:</b> The hippo is actually much smaller ;D
+												Thinking like an attacker. Once a key is compromised, moving the funds becomes a race, so I had to simulate the attacker's transaction getting in before the owner's and check what each wallet really protects.
+												Working as a team on one codebase also meant agreeing on a single message format before anyone could sign or verify anything.
 											</p>
 										</article>
-										<article>
+										<article id="project-thrive">
 											<h3>Thrive Journaling App</h3>
 											<h5>November 2026 - Present</h5>
 											<div class="image" style="text-align: center;">
@@ -188,10 +192,44 @@
 												make the server functions log nothing, and build backups that can be merged without overwriting existing data.
 											</p>
 										</article>
-										<article>
+										<article id="project-desktop-hippo">
+											<h3>Desktop Hippo</h3>
+											<h5>November 2026</h5>
+											<div class="image" style="text-align: center;">
+												<video src="images/desktop-hippo-preview.mp4" poster="images/desktop-hippo-poster.jpg" preload="none" loop muted playsinline controls style="width: 100%; max-width: 690px; max-height: 390px; object-fit: contain; display: block; margin: 0 auto 1em auto;" aria-label="Animated preview of Desktop Hippo"></video>
+											</div>
+											<div class="inner">
+												<h4>Project</h4>
+												<p>Desktop Hippo is a tiny pet that lives on my Mac's desktop. This was inspired by Desktop Goose which I found adorable. I liked the idea of having a little companion around.
+													He wanders around the screen leaving little footprints, takes naps, does zoomies,
+													and reacts with hearts when I tap him. Every so often he walks off the edge of the screen and drags back a little window with a sweet note or a little meme,
+													which stays on my desktop until I close it (then he comes over and eats it). With Mischief mode on, he also snacks on cookies and leaves crumbs,
+													and sometimes steals my mouse cursor for a few seconds.
+												</p>
+											</div>
+											<p>
+												<br />
+												<b>Tech Stack:</b>
+												<br />
+												Swift, AppKit, Core Graphics and ApplicationServices, with no third party libraries
+												<br />
+												I designed Desktop Hippo and directed its build milestone by milestone with Claude as my AI coding agent: I gave Claude each spec and its rules,
+												prepared and cleaned up the animation frames using ChatGPT, and tested every step on my Mac before moving on to make sure any weird bugs could be fixed easily.
+												<br />
+												<br />
+												<b>Challenges Encountered:</b>
+												<br />
+												Making a see-through window that only catches clicks on the hippo himself, so the rest of the screen still works normally.
+												Stealing the mouse safely: he never starts while I'm typing, holding the mouse button, or in a fullscreen app, and quitting always gives the cursor back right away.
+												I also had to get animation frames of different sizes to look like the same hippo, and fix/manage code signing so the app could be built and opened without Xcode.
+												<br />
+												<b>Note:</b> The hippo is actually much smaller ;D
+											</p>
+										</article>
+										<article id="project-quantum-dlp">
 											<h3>Quantum algorithms for discrete logarithms with applications to Diffie Hellman and ElGamal</h3>
 											<h5>November 2025 - December 2025</h5>
-											<a class="image"><img src="images/CYBERSECURITY_TECHNOLOGIES.png" alt="" /></a>
+											<a class="image"><img src="images/quantum-dlp.png" alt="Illustration of a Diffie-Hellman key exchange between two computers, with a quantum circuit breaking the lock" /></a>
 											<div class="inner">
 												<h4>Project (research with presentation)</h4>
 												<ul class="actions">
@@ -203,9 +241,10 @@
 												</p>
 											</div>
 										</article>
-										<article>
+										<article id="project-image-server">
 											<h3>Multithreaded Image Processing Server</h3>
 											<h5>December 2024</h5>
+											<a class="image"><img src="images/image-server.png" alt="Illustration of image requests waiting in a queue and going into a server" /></a>
 											<div class="inner">
 												<h4>Project</h4>
 												<p>This was a project that was done throughout an entire semester where we ended up with a multithreading approach to image processing with a server implementation.
@@ -230,7 +269,7 @@
 												Also had to deal with a lot of segmentation faults and had to figure out how to fix them.
 											</p>
 										</article>
-										<article>
+										<article id="project-facebook-clone">
 											<h3>Facebook Clone</h3>
 											<h5>December 2022</h5>
 											<iframe width="690" height="370" src="https://www.youtube.com/embed/bP_GY4xx_LY" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
@@ -258,10 +297,10 @@
 												But the updates were crucial as it was hard figuring out what had to be changed accordingly.
 											</p>
 										</article>
-										<article>
+										<article id="project-resume-website">
 											<h3>Resume Website</h3>
 											<h5>September 2022 - Present</h5>
-											<a href="https://github.com/asyadlam/asyadlam.github.io" target="_blank" class="image"><img src="images/cookiemonster.png" alt="" /></a>
+											<a href="https://github.com/asyadlam/asyadlam.github.io" target="_blank" class="image"><img src="images/cookiemonster-outline.png" alt="" /></a>
 											<div class="inner">
 												<h4>Project</h4>
 												<p>This website was made with the purpose of showcasing some of my projects as well as sharing my appreciation for the subject. 
@@ -284,10 +323,10 @@
 												Instead I used YouTube to screenrecord my projects and directly use the embedded link to the video onto my website.
 											</p>
 										</article>
-										<article>
+										<article id="project-quantum-cybersecurity">
 											<h3>Cyber Security and Quantum Computers</h3>
 											<h5>January 2021 - July 2021</h5>
-											<a class="image"><img src="images/quantcomp.png" alt="" /></a>
+											<a class="image"><img src="images/quantum-cybersecurity.png?v=2" alt="Illustration of a key made from a qubit unlocking an RSA padlock" /></a>
 											<div class="inner">
 												<h4>Project (research with presentation)</h4>
 												<ul class="actions">
